@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10131a">
+    <title>Autonomous AI Solutions</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Autonomous AI Solutions home">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <span>Autonomous<span class="brand-subtitle">AI SOLUTIONS</span></span>
+        </a>
+        <div class="sidebar-label">WORKSPACE</div>
+        <a class="nav-link active" href="#workspace"><span aria-hidden="true">▦</span> Agent workspace</a>
+        <a class="nav-link" href="#history"><span aria-hidden="true">◷</span> Task history</a>
+        <div class="sidebar-note">
+          <span class="status-dot"></span>
+          <div><strong>Private by design</strong><span>Tasks stay on this machine.</span></div>
+        </div>
+        <div class="sidebar-footer">LOCAL AI WORKSPACE <span>v1.0</span></div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb">Workspace <span>/</span> Agent</div>
+          <div class="local-badge"><span class="status-dot"></span> LOCAL ENVIRONMENT</div>
+        </header>
+
+        <section class="page-heading" id="workspace">
+          <div>
+            <div class="eyebrow">YOUR PERSONAL AI WORKSPACE</div>
+            <h1>Make a plan. <span>Get it done.</span></h1>
+            <p>Describe a writing or analysis task. Your local agent will plan, work, and review its result.</p>
+          </div>
+          <div class="workflow-chip"><span>01</span> PLAN <i>→</i><span>02</span> EXECUTE <i>→</i><span>03</span> REVIEW</div>
+        </section>
+
+        <section class="workspace-grid">
+          <div class="panel task-panel">
+            <div class="panel-heading">
+              <div><div class="eyebrow">NEW TASK</div><h2>What would you like to work on?</h2></div>
+              <span class="step-count">AGENT RUN · 3 STAGES</span>
+            </div>
+            <form id="task-form">
+              <label class="sr-only" for="task-input">Describe your task</label>
+              <textarea id="task-input" name="task" maxlength="5000" placeholder="For example: Analyze the pros and cons of a four-day workweek and write a concise executive summary..." required></textarea>
+              <div class="input-meta"><span>Writing and analysis only · Up to 5,000 characters</span><span id="char-count">0 / 5000</span></div>
+              <div class="task-actions">
+                <p><span class="shield-icon" aria-hidden="true">◇</span> Nothing is sent, published, or changed outside this app.</p>
+                <button id="run-button" class="primary-button" type="submit"><span aria-hidden="true">✦</span> Run agent</button>
+              </div>
+            </form>
+          </div>
+
+          <aside class="panel info-panel">
+            <div class="eyebrow">HOW IT WORKS</div>
+            <div class="info-step"><span>01</span><div><strong>AI planner</strong><p>Breaks your request into focused steps.</p></div></div>
+            <div class="info-step"><span>02</span><div><strong>Agent executor</strong><p>Completes supported writing and analysis.</p></div></div>
+            <div class="info-step"><span>03</span><div><strong>AI reviewer</strong><p>Checks and polishes the final result.</p></div></div>
+            <div class="demo-note"><span aria-hidden="true">ⓘ</span> If Ollama is unavailable, the app uses clearly labeled demo output.</div>
+          </aside>
+        </section>
+
+        <section id="active-task" class="panel active-panel hidden" aria-live="polite">
+          <div class="panel-heading result-heading">
+            <div><div class="eyebrow">AGENT RUN</div><h2 id="active-title">Working on your task</h2></div>
+            <div id="task-status" class="status-pill">Queued</div>
+          </div>
+          <div id="demo-banner" class="demo-banner hidden">DEMO MODE · Ollama was unavailable. This is illustrative output, not a live model response.</div>
+          <div id="approval-box" class="approval-box hidden">
+            <strong>Approval required</strong>
+            <p>This request appears to involve an action with external consequences. Approving allows the agent to prepare a draft or analysis only; this app cannot send, publish, delete, purchase, or otherwise act externally.</p>
+            <div class="approval-actions"><button id="approve-button" class="primary-button" type="button">Approve draft preparation</button><button id="reject-button" class="secondary-button" type="button">Decline</button></div>
+          </div>
+          <div class="progress-track"><div id="progress-bar"></div></div>
+          <div class="progress-meta"><span id="progress-label">Waiting to start</span><span id="progress-value">0%</span></div>
+          <div id="plan-section" class="plan-section hidden"><h3>Plan</h3><ol id="plan-list"></ol></div>
+          <div id="result-section" class="result-section hidden"><div class="result-title"><h3>Reviewed result</h3><button id="download-button" class="secondary-button" type="button">↓ Download .txt</button></div><pre id="result-text"></pre></div>
+          <div id="error-message" class="error-message hidden" role="alert"></div>
+        </section>
+
+        <section class="history-section" id="history">
+          <div class="section-heading"><div><div class="eyebrow">YOUR WORK</div><h2>Recent tasks</h2></div><button id="refresh-history" class="text-button" type="button">↻ Refresh</button></div>
+          <div id="history-list" class="history-list"><div class="empty-state">Your recent tasks will appear here.</div></div>
+        </section>
+
+        <footer>Autonomous AI Solutions <span>·</span> Local-first AI workspace</footer>
+      </main>
+    </div>
+  </body>
+</html>
